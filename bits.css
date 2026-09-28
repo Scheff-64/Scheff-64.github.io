@@ -1,0 +1,255 @@
+/* =========================================================
+   Bits & Pieces: small works at the bottom of the front page
+   Load AFTER styles.css:  <link rel="stylesheet" href="bits.css" />
+   Deliberately quieter than the main portfolio: smaller cards,
+   muted colors, no glow.
+   ========================================================= */
+
+.bits,
+.bits *,
+.bits *::before,
+.bits *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Section ---------- */
+
+.bits {
+    clear: both;                      /* sit below the floated main grid */
+    margin: 7rem 0 4rem;
+    padding: 2.5rem 0 0;
+    border-top: 1px solid rgba(168, 216, 234, 0.15);
+}
+
+.bits .bits-heading {
+    margin: 0 0 0.4rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    color: rgba(232, 244, 255, 0.85);
+}
+
+.bits .bits-intro {
+    margin: 0 0 1.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+    color: rgba(232, 244, 255, 0.55);
+}
+
+.bits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Cards ---------- */
+
+.bits-item {
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
+
+.bits-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    background: rgba(168, 216, 234, 0.06);
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+}
+
+.bits-item:hover .bits-thumb,
+.bits-item:focus-within .bits-thumb {
+    opacity: 1;
+}
+
+.bits .bits-title {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* The title is the button; its ::after makes the whole card clickable */
+.bits-open {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    text-align: left;
+    color: #E8F4FF;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.bits-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+}
+
+.bits-item:hover .bits-open {
+    color: #A8D8EA;
+}
+
+.bits-open:focus-visible {
+    outline: none;
+}
+
+.bits-open:focus-visible::after {
+    outline: 2px solid #A8D8EA;
+    outline-offset: 4px;
+}
+
+.bits .bits-desc {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    text-align: left;
+    color: rgba(232, 244, 255, 0.6);
+}
+
+.bits-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bits-tags li {
+    margin: 0;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(168, 216, 234, 0.85);
+    border: 1px solid rgba(168, 216, 234, 0.25);
+    border-radius: 999px;
+}
+
+/* ---------- Popup ---------- */
+
+.bits-dialog {
+    width: min(900px, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: #E8F4FF;
+    background: rgb(8, 22, 42);
+    border: 1px solid rgba(168, 216, 234, 0.25);
+    border-radius: 12px;
+}
+
+.bits-dialog::backdrop {
+    background: rgba(0, 5, 15, 0.8);
+}
+
+.bits-dialog form {
+    margin: 0;
+    padding: 0;
+}
+
+.bits-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #E8F4FF;
+    background: rgba(4, 25, 49, 0.85);
+    border: 1px solid rgba(168, 216, 234, 0.3);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.bits-close:hover,
+.bits-close:focus-visible {
+    color: #A8D8EA;
+    border-color: rgba(168, 216, 234, 0.6);
+}
+
+.bits-close:focus-visible {
+    outline: 2px solid #A8D8EA;
+    outline-offset: 2px;
+}
+
+.bits-media {
+    display: block;
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    background: #000;
+}
+
+.bits-dialog-body {
+    padding: 1.5rem 1.75rem 1.75rem;
+}
+
+.bits-dialog h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #A8D8EA;
+}
+
+.bits-dialog .bits-tags {
+    margin: 0 0 1rem;
+}
+
+.bits-dialog p {
+    max-width: 65ch;
+    margin: 0 0 0.9rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: left;
+    color: #E8F4FF;
+}
+
+/* Stop the page behind the popup from scrolling */
+body:has(.bits-dialog[open]) {
+    overflow: hidden;
+}
+
+/* ---------- Larger screens ---------- */
+
+/* Denser than the main portfolio grid, so each card is clearly smaller */
+@media (min-width: 798px) {
+    .bits-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1200px) {
+    .bits-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bits-thumb,
+    .bits-open {
+        transition: none;
+    }
+}
