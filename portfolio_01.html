@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="portfolio.css" />
@@ -19,7 +19,7 @@
         <header>
             <div class="header-left">
                 <a href="index.html">
-                    <img src="Images/Logo.png" style="width: 150px;" alt="Site Logo">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
                 </a>
 
                 <div class="divider hide-mobile"></div>
@@ -36,7 +36,7 @@
                             <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
                         </a>
                     </li>
-                    <li><a href="demo_reel.html">Demo Reel</a></li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Game Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -48,9 +48,21 @@
 
             <!-- 1. Title -->
             <h1 class="pf-title">Seasons</h1>
-            <p class="pf-lede">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt minus obcaecati.
-            </p>
+            <figure class="pf-quote">
+                <blockquote>
+                    <p>
+                        Nature's first green is gold,<br>
+                        Her hardest hue to hold.<br>
+                        Her early leaf's a flower;<br>
+                        But only so an hour.<br>
+                        Then leaf subsides to leaf.<br>
+                        So Eden sank to grief,<br>
+                        So dawn goes down to day.<br>
+                        Nothing gold can stay.
+                    </p>
+                </blockquote>
+                <figcaption>Robert Frost, &ldquo;Nothing Gold Can Stay&rdquo;</figcaption>
+            </figure>
 
             <!-- 2. Video: first thing people see, scales with the page -->
             <div class="pf-video">
@@ -61,19 +73,19 @@
             <dl class="pf-meta">
                 <div>
                     <dt>Role</dt>
-                    <dd>Lorem ipsum</dd>
+                    <dd>Technical Artist</dd>
                 </div>
                 <div>
                     <dt>Tools</dt>
-                    <dd>Dolor sit, amet</dd>
+                    <dd>Unreal Engine 5</dd>
                 </div>
                 <div>
                     <dt>Team size</dt>
-                    <dd>Consectetur</dd>
+                    <dd>1</dd>
                 </div>
                 <div>
                     <dt>Duration</dt>
-                    <dd>Adipisicing elit</dd>
+                    <dd>2 weeks</dd>
                 </div>
             </dl>
 
@@ -82,83 +94,122 @@
                 <h2>Overview</h2>
                 <div>
                     <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                        minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla
-                        praesentium, labore suscipit doloremque, iste repellat soluta aperiam placeat.
+                        I was inspired to do this effect after I saw the season system in the game Ashes of Creation. This project was really educational since it connects different parts of Unreal like Blueprints, shaders, Niagara and audio effects. This also gave me the opportunity to try and learn Unreal's new PCG system to place the forest.
                     </p>
                     <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-                        laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-                        architecto beatae vitae dicta sunt explicabo.
+                        Assets were gathered from FAB by Quixel and Mythra Tech.
                     </p>
                 </div>
             </section>
 
             <!-- 5. Wide showcase image -->
             <section class="pf-section">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: wide shot of the scene" loading="lazy" decoding="async">
-                    <figcaption>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</figcaption>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/ColorChange.gif" alt="Trees shifting through autumn colors next to the color curve that controls them" loading="lazy" decoding="async">
+                    <figcaption>To change the colors of the leaves and grass I use curves controlled by collection parameters.</figcaption>
                 </figure>
             </section>
 
             <!-- 6. Image + text (image left) -->
             <section class="pf-section pf-split">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: work in progress" loading="lazy" decoding="async">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/BP_GameState.png" alt="Blueprint with one timeline driving snow, leaf, color, grass, rain and bug values" loading="lazy" decoding="async">
+                    <img src="Images/Season_Project/BP_Season.png" alt="Blueprint passing the season values on to the shared material parameters" loading="lazy" decoding="async">
                 </figure>
                 <div>
-                    <h2>The challenge</h2>
+                    <h2>What makes it tick?</h2>
                     <p>
-                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-                    </p>
-                    <p>
-                        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
-                        adipisci velit, sed quia non numquam eius modi tempora incidunt.
+                        The main part that drives this effect in the game state is a timeline node that sets the values of a bunch of collection parameters that are placed inside shaders and blueprints to change masks, colors and VFX.
                     </p>
                 </div>
             </section>
 
             <!-- 7. Image + text (image right on desktop) -->
             <section class="pf-section pf-split pf-split--reverse">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: detail shot" loading="lazy" decoding="async">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/GroundMat.gif" alt="Forest ground with grass and a rock while the landscape material changes" loading="lazy" decoding="async">
                 </figure>
                 <div>
-                    <h2>My approach</h2>
+                    <h2>Ground Material</h2>
                     <p>
-                        Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-                        laboriosam, nisi ut aliquid ex ea commodi consequatur.
-                    </p>
-                    <p>
-                        Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-                        molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+                        The landscape material was set up with multiple settings for controlling tiling, contrast between masks and color tints.
                     </p>
                 </div>
             </section>
 
-            <!-- 8. Gallery: first image is the big feature -->
+            <!-- 8. Text + wide node graph -->
+            <section class="pf-section">
+                <h2>Material Functions</h2>
+                <p>
+                    I created a material function for the snow since I might want it in different materials and not have to rewrite the shader.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/SnowFunc.png" alt="Node graph of the reusable snow material function" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <!-- 9. Image + text (image right on desktop) -->
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--natural">
+                    <img src="Images/Season_Project/SnowStone.gif" alt="Rock in the forest as snow builds up on top of it" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Snow &amp; Moss</h2>
+                    <p>
+                        Snow and moss on the rocks use the same mask that compares the transformed vector to the default (0,0,1) vector.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 10. Wide node graph, belongs to Snow & Moss above -->
+            <section class="pf-section pf-section--tight">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/stoneSnowMask.png" alt="Node graph of the mask that places snow and moss on top of the rocks" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <!-- 11. Text + wide node graph -->
+            <section class="pf-section">
+                <h2>VFX</h2>
+                <p>
+                    The butterflies are planes that are animated through the vertex shader and are controlled using dynamic parameters and a range of colors are set using particle color.
+                    Other VFX done for this project were rain, falling leaves &amp; snow. All made in Niagara.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/Butterfly.png" alt="Butterfly material: a preview of the butterfly beside the node graph that flaps its wings" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <!-- 12. Text + wide node graph -->
+            <section class="pf-section">
+                <h2>Wind</h2>
+                <p>
+                    The wind function was made very simply by rotating the meshes in the world's Z axis back and forth slightly. If this is done over the entire leaf part the result will make the viewer feel drunk, so I create a gradient from the bottom to the top to mask off where the effect should take place on the mesh. When the wind shader is this rudimentary the trick is to make it very subtle.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Season_Project/Wind.png" alt="Node graph of the wind function, with a gradient that limits the movement" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <!-- 13. Gallery: first image is the big feature -->
             <section class="pf-section">
                 <h2>Gallery</h2>
-                <div class="pf-gallery-grid">
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 1" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 2" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 3" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 4" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 5" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 6" loading="lazy" decoding="async"></figure>
+                <div class="pf-gallery-grid pf-gallery-grid--pairs">
+                    <figure class="pf-figure"><img src="Images/Season_Project/Fall.jpeg" alt="The forest in autumn, with red and golden leaves" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/Season_Project/HighresScreenshot00002.png" alt="The same forest in summer, with green leaves and grass" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/Season_Project/HighresScreenshot00004.png" alt="The same forest in winter, with bare trees and snow" loading="lazy" decoding="async"></figure>
+                    
                 </div>
             </section>
 
-            <!-- 9. Wrap-up -->
+            <!-- 14. Wrap-up -->
             <section class="pf-section pf-overview">
-                <h2>What I learned</h2>
+                <h2>If I had more time</h2>
                 <div>
                     <p>
-                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-                        voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
-                        occaecati cupiditate non provident.
+                        I wish I had more time to create a better wind effect for the trees &amp; grass.
+                         And make sure the wind parameters would change depending on mesh instance instead of material instance.
+                          I would also like to add some displacement to the snow to get a more realistic snow look.
                     </p>
                 </div>
             </section>

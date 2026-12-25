@@ -19,7 +19,7 @@
         <header>
             <div class="header-left">
                 <a href="index.html">
-                    <img src="Images/Logo.png" style="width: 150px;" alt="Site Logo">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
                 </a>
 
                 <div class="divider hide-mobile"></div>
@@ -36,7 +36,7 @@
                             <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
                         </a>
                     </li>
-                    <li><a href="demo_reel.html">Demo Reel</a></li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Game Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -49,7 +49,7 @@
             <!-- 1. Title -->
             <h1 class="pf-title">Thread Maker tool</h1>
             <p class="pf-lede">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt minus obcaecati.
+                A 3D modeling tool that generates realistic screw threads in Maya and Blender. Instead of spending minutes modeling threads by hand, artists can now create them in seconds with full control over the shape and size.
             </p>
 
             <!-- 2. Video: first thing people see, scales with the page -->
@@ -61,105 +61,110 @@
             <dl class="pf-meta">
                 <div>
                     <dt>Role</dt>
-                    <dd>Lorem ipsum</dd>
+                    <dd>Technical Artist</dd>
                 </div>
                 <div>
                     <dt>Tools</dt>
-                    <dd>Dolor sit, amet</dd>
+                    <dd>Blender, Maya</dd>
+                </div>
+                <div>
+                    <dt>Language</dt>
+                    <dd>Python</dd>
                 </div>
                 <div>
                     <dt>Team size</dt>
-                    <dd>Consectetur</dd>
-                </div>
-                <div>
-                    <dt>Duration</dt>
-                    <dd>Adipisicing elit</dd>
+                    <dd>1</dd>
                 </div>
             </dl>
 
             <!-- 4. Overview -->
             <section class="pf-section pf-overview">
-                <h2>Overview</h2>
+                <h2>How it works</h2>
                 <div>
                     <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                        minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla
-                        praesentium, labore suscipit doloremque, iste repellat soluta aperiam placeat.
-                    </p>
-                    <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-                        laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-                        architecto beatae vitae dicta sunt explicabo.
+                        The tool uses math to calculate the exact positions of the vertices in a spiral pattern, then builds the 3D mesh.
+                        It creates the thread body, top cap and bottom cap as one clean mesh.
                     </p>
                 </div>
             </section>
 
-            <!-- 5. Wide showcase image -->
-            <section class="pf-section">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: wide shot of the scene" loading="lazy" decoding="async">
-                    <figcaption>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</figcaption>
-                </figure>
-            </section>
-
-            <!-- 6. Image + text (image left) -->
+            <!-- 5. Controls, with the diagram of the thread parts -->
             <section class="pf-section pf-split">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: work in progress" loading="lazy" decoding="async">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/ThreadMaker_Project/Termonology.png" alt="A generated screw thread with its parts labeled: segments, thread amount, faded ends, root, top flank, crest, bottom flank and thread depth" loading="lazy" decoding="async">
                 </figure>
                 <div>
-                    <h2>The challenge</h2>
-                    <p>
-                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-                    </p>
-                    <p>
-                        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
-                        adipisci velit, sed quia non numquam eius modi tempora incidunt.
-                    </p>
+                    <h2>Controls</h2>
+                    <h3>Basic controls</h3>
+                    <ul class="pf-list">
+                        <li><strong>Thread size:</strong> radius, depth and number of loops</li>
+                        <li><strong>Thread shape:</strong> flank angles, crest and root</li>
+                        <li><strong>Segments:</strong> the level of detail</li>
+                    </ul>
+                    <h3>Extra features</h3>
+                    <ul class="pf-list">
+                        <li><strong>Fade:</strong> the threads gradually appear at the start and end, like on real manufactured screws</li>
+                        <li><strong>Bottom taper:</strong> pointed or tapered ends for self-tapping screws</li>
+                        <li><strong>Taper falloff:</strong> how gradually the taper happens</li>
+                        <li><strong>Smooth shading:</strong> automatic smooth normals for clean renders</li>
+                    </ul>
                 </div>
             </section>
 
-            <!-- 7. Image + text (image right on desktop) -->
+            <!-- 6. The tool in both programs -->
             <section class="pf-section pf-split pf-split--reverse">
-                <figure class="pf-figure">
-                    <img src="Images/AI_Weapon_11.png" alt="Placeholder: detail shot" loading="lazy" decoding="async">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/ThreadMaker_Project/ThreadMakerUI.png" alt="The Thread Maker window in Maya next to the Thread Maker panel in Blender, with the same settings" loading="lazy" decoding="async">
+                    <figcaption>The tool in Maya (left) and Blender (right).</figcaption>
                 </figure>
                 <div>
-                    <h2>My approach</h2>
+                    <h2>Why it's useful</h2>
+                    <ul class="pf-list">
+                        <li><strong>Saves time:</strong> threads take seconds instead of minutes</li>
+                        <li><strong>Easy to adjust:</strong> need a bigger thread? Just change the numbers and generate it again</li>
+                        <li><strong>Works in both Maya and Blender</strong></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 7. Technical details -->
+            <section class="pf-section pf-overview">
+                <h2>Technical details</h2>
+                <div>
+                    <ul class="pf-list">
+                        <li>Built with Python</li>
+                        <li>Uses Maya's OpenMaya API for fast mesh creation</li>
+                        <li>Uses Blender's BMesh for mesh building</li>
+                        <li>Split into a core file that does the math, and adapter files that handle the Maya- and Blender-specific parts</li>
+                    </ul>
                     <p>
-                        Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-                        laboriosam, nisi ut aliquid ex ea commodi consequatur.
-                    </p>
-                    <p>
-                        Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-                        molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+                        This modular setup means the same core code works in both programs. I only needed to write different adapters for each program's UI and mesh creation.
                     </p>
                 </div>
             </section>
 
-            <!-- 8. Gallery: first image is the big feature -->
-            <section class="pf-section">
-                <h2>Gallery</h2>
-                <div class="pf-gallery-grid">
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 1" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 2" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 3" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 4" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 5" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/AI_Weapon_11.png" alt="Placeholder: gallery image 6" loading="lazy" decoding="async"></figure>
-                </div>
-            </section>
-
-            <!-- 9. Wrap-up -->
+            <!-- 8. Wrap-up -->
             <section class="pf-section pf-overview">
                 <h2>What I learned</h2>
                 <div>
-                    <p>
-                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-                        voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
-                        occaecati cupiditate non provident.
-                    </p>
+                    <ul class="pf-list">
+                        <li>How to work with 3D APIs (OpenMaya and BMesh)</li>
+                        <li>Vector math for 3D coordinates</li>
+                        <li>Making tools that work across different software</li>
+                        <li>UI design</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="pf-section pf-overview">
+                <h2>Future ideas</h2>
+                <div>
+                    <ul class="pf-list">
+                        <li>Presets for standard thread types (M6, M8 and so on)</li>
+                        <li>Internal (female) threads</li>
+                        <li>Wear and damage effects</li>
+                        <li>Support for custom thread profiles</li>
+                    </ul>
                 </div>
             </section>
         </main>

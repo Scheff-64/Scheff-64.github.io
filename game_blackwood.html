@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Blackwood Project | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+</head>
+
+<body class="pf-page">
+    <div class="wrap">
+        <header>
+            <div class="header-left">
+                <a href="index.html">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
+                </a>
+
+                <div class="divider hide-mobile"></div>
+                <a href="index.html" class="home hide-mobile">Home</a>
+            </div>
+
+            <nav>
+                <a href="#" class="menu-open hide-desktop">
+                    <img src="Images/Bars_Solid.svg" style="width: 25px;" alt="Open menu">
+                </a>
+                <ul>
+                    <li class="hide-desktop">
+                        <a href="#" class="menu-close">
+                            <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
+                        </a>
+                    </li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Game Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="pf-main">
+
+            <!-- To finish this page: search for TODO, write the text, and remove class="pf-todo" -->
+
+            <!-- 1. Title -->
+            <h1 class="pf-title">The Blackwood Project</h1>
+            <p class="pf-lede">You're an agent investigating a distress signal, armed with a flashlight and a revolver. Creep through the horror-infested darkness of Blackwood Manor to uncover its secrets.</p>
+            <p>
+                The Blackwood Project is an isometric, atmospheric action game made by Vrak.
+                <a href="https://virendrar.itch.io/the-darkwood-project" target="_blank" rel="noopener">Download it on itch.io</a>
+            </p>
+
+            <!-- 2. Trailer: first thing people see, scales with the page -->
+            <div class="pf-video">
+                <iframe src="https://www.youtube.com/embed/x-q2KMporDs" title="The Blackwood Project trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <!-- 3. Quick facts a recruiter scans first.-->
+                
+                
+            <dl class="pf-meta">
+                <div>
+                    <dt>Role</dt>
+                    <dd>Technical Artist</dd>
+                </div>
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine / Custom Engine</dd>
+                </div>
+                <div>
+                    <dt>School</dt>
+                    <dd>The Game Assembly</dd>
+                </div>
+                <div>
+                    <dt>Team size</dt>
+                    <dd>18</dd>
+                </div>
+                <div>
+                    <dt>Duration</dt>
+                    <dd>10 weeks, half-time</dd>
+                </div> 
+            </dl>
+
+            <!-- 4. Overview -->
+            <section class="pf-section pf-overview">
+                <h2>Overview</h2>
+                <div>
+                    <p>My responsibilities on this project were writing shaders and creating VFX and UI effects. I used Houdini for procedural content, and I also debugged graphical issues and profiled the game.</p>
+                </div>
+            </section>
+
+            <!-- 5. What you worked on -->
+            <section class="pf-section pf-split">
+                <figure class="pf-figure pf-figure--natural">
+                    <img src="Images/GameProjects/TheBlackwoodProject/Finalist.png" alt="Rookie Awards 2025 badge: Game of the Year, Console and PC, finalist" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Rookie Awards finalist</h2>
+                    <p>The Blackwood Project was a finalist in the Rookie Awards 2025, in the category Game of the Year, Console &amp; PC.</p>
+                </div>
+            </section>
+
+            <section class="pf-section">
+                <h2>Main menu</h2>
+                <p>I created the blood effect in HLSL that plays when the mouse hovers over the buttons in the main menu.</p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/TheBlackwoodProject/RainingBlood.gif" alt="Main menu with the game title and blood running down behind the text" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--natural">
+                    <img src="Images/GameProjects/TheBlackwoodProject/BloodHit.png" alt="Blood bursts from a creature as it is hit by a shot" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Blood effects</h2>
+                    <p>
+                        For this game I made the blood VFX that shows players they hit an enemy, and an animated blood puddle, made with LiquiGen, that tells them the enemy is dead.
+                        I also improved the laser material with a panning noise that looks like fog and dust drifting through the beam, which makes it feel like part of the world.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section">
+                <h2>Light through the windows</h2>
+                <p>Because the top-down camera can't rotate, I went with a classic technique: a panning noise texture on planes that reach out from the window, showing the moonlight from outside.</p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/TheBlackwoodProject/WindowRayInGame.gif" alt="The player walks through a dark room where light falls in through a window" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section">
+                <h2>Cloth in Houdini</h2>
+                <p>
+                    Our artists were unsure if they would have time to create a lot of assets for this project.
+                    My solution was a cloth simulation tool: in our level editor, they could cover a simple shape with a sheet of cloth and add a dust cover or tarpaulin material, instead of having to model, UV map and texture a lot of furniture.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/TheBlackwoodProject/HoudiniCloth.png" alt="Houdini with a simulated piece of hanging cloth and its node setup" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section pf-split">
+                <figure class="pf-figure pf-figure--natural">
+                    <img src="Images/GameProjects/TheBlackwoodProject/HPFlash.gif" alt="The health bar flashes red beside the ammunition counter" loading="lazy" decoding="async">
+                    <img src="Images/GameProjects/TheBlackwoodProject/ThrobberInGame.gif" alt="Spinning circle shown while the game loads" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Health bar and loading icon</h2>
+                    <p>
+                        With the health bar I can warn players that they need to heal. But I'm also tricking them a little: the bar doesn't show the health linearly, but on a curve,
+                        so players have a bit more health than they think when the bar looks low. This makes it more likely that they experience a close call.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--natural">
+                    <img src="Images/GameProjects/TheBlackwoodProject/BugsIngame.gif" alt="Bugs zigzag across the floor in front of the player in a dark room" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Node scripting</h2>
+                    <p>One of the effects I made used our own node scripting to make bugs zigzag in front of the player when they walked into a trigger.</p>
+                </div>
+            </section>
+
+            <!-- 6. Gallery -->
+            <section class="pf-section">
+                <h2>Gallery</h2>
+                <div class="pf-gallery-grid pf-gallery-grid--pairs">
+                    <figure class="pf-figure"><img src="Images/GameProjects/TheBlackwoodProject/G3P8_Screenshot_04.png" alt="Pale light falls through tall windows onto a person below" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/TheBlackwoodProject/G3P8_Screenshot_02.png" alt="The player aims a red laser sight into a dark room" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/TheBlackwoodProject/G3P8_Screenshot_03.png" alt="A creature crashes through wooden boards towards the player" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/TheBlackwoodProject/G3P8_Screenshot_01.png" alt="The player aims a flashlight at a creature in a dark kitchen" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/TheBlackwoodProject/G3P8_Screenshot_05.png" alt="The flashlight reveals a door with a red mark" loading="lazy" decoding="async"></figure>
+                </div>
+            </section>
+
+            <!-- 7. Wrap-up -->
+            <section class="pf-section pf-overview">
+                <h2>What I learned</h2>
+                <div>
+                    <p>
+                        On this project, my fellow tech artist and I set aside time every week to learn graphics profiling tools.
+                        I learned to use LiquiGen, and I set up an HDA to bring a Houdini tool into Unreal Engine for the first time.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fixed Previous / Next. Update href + project name on each page. -->
+    <nav class="pf-pager" aria-label="Project navigation">
+        <a href="game_stella.html" class="pf-pager__prev" rel="prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span class="pf-pager__label">Previous</span>
+            <span class="pf-pager__title">Stella &amp; Orbit</span>
+        </a>
+        <a href="game_spite.html" class="pf-pager__next" rel="next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span class="pf-pager__label">Next</span>
+            <span class="pf-pager__title">Spite</span>
+        </a>
+    </nav>
+
+    <script>
+        const menu = document.querySelector('nav ul');
+        const menuBtn = document.querySelector('.menu-open');
+        const closeBtn = document.querySelector('.menu-close');
+
+        menuBtn.addEventListener('click', () => {
+            menu.classList.add('open')
+        })
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.remove('open')
+        })
+
+        // Left / right arrow keys jump between projects
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const el = document.activeElement;
+            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+
+            if (e.key === 'ArrowLeft') document.querySelector('.pf-pager__prev')?.click();
+            if (e.key === 'ArrowRight') document.querySelector('.pf-pager__next')?.click();
+        });
+    </script>
+</body>
+
+</html>

@@ -19,7 +19,7 @@
         <header>
             <div class="header-left">
                 <a href="index.html">
-                    <img src="Images/Logo.png" style="width: 150px;" alt="Site Logo">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
                 </a>
 
                 <div class="divider hide-mobile"></div>
@@ -36,7 +36,7 @@
                             <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
                         </a>
                     </li>
-                    <li><a href="demo_reel.html">Demo Reel</a></li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Game Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -49,7 +49,7 @@
             <!-- 1. Title -->
             <h1 class="pf-title">Blender to UE Exporter</h1>
             <p class="pf-lede">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt minus obcaecati.
+                A Blender tool that sets up Blender's FBX export for Unreal Engine, with different pivot point settings.
             </p>
 
             <!-- 2. Video: first thing people see, scales with the page -->
@@ -61,19 +61,19 @@
             <dl class="pf-meta">
                 <div>
                     <dt>Role</dt>
-                    <dd>Lorem ipsum</dd>
+                    <dd>Technical Artist</dd>
                 </div>
                 <div>
                     <dt>Tools</dt>
-                    <dd>Dolor sit, amet</dd>
+                    <dd>Blender, Unreal Engine</dd>
                 </div>
                 <div>
                     <dt>Team size</dt>
-                    <dd>Consectetur</dd>
+                    <dd>1</dd>
                 </div>
                 <div>
                     <dt>Duration</dt>
-                    <dd>Adipisicing elit</dd>
+                    <dd>2 weeks</dd>
                 </div>
             </dl>
 
@@ -82,83 +82,111 @@
                 <h2>Overview</h2>
                 <div>
                     <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                        minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla
-                        praesentium, labore suscipit doloremque, iste repellat soluta aperiam placeat.
+                        I was still relatively new to Python programming, and the Python course I took at school had ended a few months before I started this project.
+                        One of my main goals was to reinforce what I had learned and make sure I didn't forget the skills I had gained.
                     </p>
                     <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-                        laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-                        architecto beatae vitae dicta sunt explicabo.
+                        I also wanted to challenge myself by creating something I had never made before, which led me to develop an exporter.
+                        During my tooling course I had worked with Python in Maya, and with this project I wanted to explore Blender's bpy API in more depth and expand my knowledge of Python scripting.
                     </p>
                 </div>
             </section>
 
-            <!-- 5. Wide showcase image -->
+            <!-- 5. How the script works: one step per code screenshot -->
             <section class="pf-section">
-                <figure class="pf-figure">
-                    <img src="Images/Warcraft_Icon_02.png" alt="Placeholder: wide shot of the scene" loading="lazy" decoding="async">
-                    <figcaption>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</figcaption>
-                </figure>
+                <h2>How the script works</h2>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">1</span>Export properties</h3>
+                    <p>The first thing I set up in the script is the properties I need for the export settings.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/Properties.png" alt="Python code defining the exporter class and its Apply Modifiers, Convert Units and Scale Factor properties" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">2</span>Filtering and temporary objects</h3>
+                    <p>Below that are my methods for filtering, creating temporary objects and cleaning up the temporary objects. The filtering picks out only the meshes and armatures, either from the selection or from all visible objects in the scene, so objects like curves and lights are left out of the export.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/FilterMethods.png" alt="Python method that filters out everything except meshes and armatures" loading="lazy" decoding="async">
+                        <img src="Images/ExporterUEtoBlender_Project/CleanupTemp.png" alt="Python method that removes the temporary objects and their collection after the export" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">3</span>Centering the pivot</h3>
+                    <p>Here the script calculates the center of the temporary geometry and shifts the vertices, for when the user wants the pivot in the center of the geometry.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/CenterCalculation.png" alt="Python code that finds the center of the mesh and moves its vertices around it" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">4</span>Checking the selection</h3>
+                    <p>Here I check whether the objects I'm about to export are meshes or armatures, and sort them into separate lists so I can export one and hide the other. The script also shows a warning when the selection contains other kinds of objects, or when the selection is empty.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/CheckObjects.png" alt="Python method that checks the selection and returns warning messages" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">5</span>Export settings</h3>
+                    <p>Here I add the export settings that are used when exporting the mesh or armature.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/ExportSettings.png" alt="Python dictionary with the FBX export settings, passed to Blender's FBX exporter" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">6</span>Restoring the scene</h3>
+                    <p>After the export, the script cleans up the temporary objects and restores the scene to how it was before the export.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/RestoreScene.png" alt="Python code that reports warnings, removes the temporary objects and restores the selection and unit settings" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">7</span>Drawing the interface</h3>
+                    <p>Here I draw the user interface in the export window.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/Draw.png" alt="Python draw method that builds the warning messages, export options and pivot point buttons" loading="lazy" decoding="async">
+                    </figure>
+                </section>
+
+                <section class="pf-step">
+                    <h3><span class="pf-step__num">8</span>Menu and registration</h3>
+                    <p>Here I add my menu function to Blender's drop-down menu. Lastly, I register and unregister my classes, and add <code>if __name__ == "__main__"</code> so the script doesn't run on import.</p>
+                    <figure class="pf-figure pf-figure--code">
+                        <img src="Images/ExporterUEtoBlender_Project/NameMain.png" alt="Python code that adds the exporter to the File &gt; Export menu and registers the classes" loading="lazy" decoding="async">
+                    </figure>
+                </section>
             </section>
 
-            <!-- 6. Image + text (image left) -->
-            <section class="pf-section pf-split">
-                <figure class="pf-figure">
-                    <img src="Images/Warcraft_Icon_02.png" alt="Placeholder: work in progress" loading="lazy" decoding="async">
-                </figure>
-                <div>
-                    <h2>The challenge</h2>
-                    <p>
-                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-                    </p>
-                    <p>
-                        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
-                        adipisci velit, sed quia non numquam eius modi tempora incidunt.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 7. Image + text (image right on desktop) -->
-            <section class="pf-section pf-split pf-split--reverse">
-                <figure class="pf-figure">
-                    <img src="Images/Warcraft_Icon_02.png" alt="Placeholder: detail shot" loading="lazy" decoding="async">
-                </figure>
-                <div>
-                    <h2>My approach</h2>
-                    <p>
-                        Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-                        laboriosam, nisi ut aliquid ex ea commodi consequatur.
-                    </p>
-                    <p>
-                        Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-                        molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 8. Gallery: first image is the big feature -->
+            <!-- 6. The finished tool in Blender -->
             <section class="pf-section">
-                <h2>Gallery</h2>
-                <div class="pf-gallery-grid">
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 1" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 2" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 3" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 4" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 5" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/Warcraft_Icon_02.png" alt="Placeholder: gallery image 6" loading="lazy" decoding="async"></figure>
+                <h2>The tool in Blender</h2>
+                <div class="pf-shots">
+                    <figure class="pf-figure">
+                        <img src="Images/ExporterUEtoBlender_Project/DropMenu.png" alt="Blender's File, Export menu with the new Unreal Engine FBX option" loading="lazy" decoding="async">
+                        <figcaption>The exporter in Blender's File &gt; Export menu.</figcaption>
+                    </figure>
+                    <figure class="pf-figure">
+                        <img src="Images/ExporterUEtoBlender_Project/WarningText.png" alt="Export window with a warning about two objects that cannot be exported" loading="lazy" decoding="async">
+                        <figcaption>A warning when the selection contains objects that can't be exported.</figcaption>
+                    </figure>
+                    <figure class="pf-figure">
+                        <img src="Images/ExporterUEtoBlender_Project/Scale.png" alt="Export settings panel with scale factor and pivot point options" loading="lazy" decoding="async">
+                        <figcaption>The export settings, with the pivot point options.</figcaption>
+                    </figure>
                 </div>
             </section>
 
-            <!-- 9. Wrap-up -->
+            <!-- . Wrap-up -->
             <section class="pf-section pf-overview">
-                <h2>What I learned</h2>
+                <h2>If I had more time</h2>
                 <div>
                     <p>
-                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-                        voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
-                        occaecati cupiditate non provident.
+                        I would move the tool out of the drop-down menu and make it a widget where the user can set the export path, instead of using the bookmarks tab. I might also make it more of a live exporter.
                     </p>
                 </div>
             </section>

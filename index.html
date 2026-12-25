@@ -27,7 +27,7 @@
         <header>
             <div class="header-left">  
                 <a href="index.html">
-                    <img src="Images/Logo.png" style="width: 150px;" alt="Site Logo">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
                 </a>
 
                 <div class="divider hide-mobile"></div>
@@ -45,7 +45,7 @@
                             <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
                         </a>
                     </li>                   
-                    <li><a href="demo_reel.html">Demo Reel</a></li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Game Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -99,29 +99,39 @@
 
         <!-- Bits & Pieces: small works. Kept at the bottom and styled quieter on purpose,
              so the main portfolio above stays the focus.
-             To add a piece: copy one "Piece" block and change the images, title, text and tags.
-             To show a looping clip instead of an image in the popup, replace the .bits-media <img> with:
-             <video class="bits-media" src="Images/your_clip.mp4" muted loop playsinline preload="none" data-autoplay></video> -->
+
+             TO ADD A PIECE: copy one whole "Piece" block (from "copy from here" to "to here")
+             and change the title (in 3 places), the short line, the tags, the text and the media.
+
+             MEDIA IN THE POPUP, pick one:
+             - Image or GIF:  <img class="bits-media" src="Images/Bits/your_file.gif" alt="What it shows" loading="lazy" decoding="async">
+             - Video file:    <video class="bits-media" src="Images/Bits/your_clip.mp4" muted loop playsinline preload="none" data-autoplay></video>
+             - YouTube:       <iframe class="bits-media" data-src="PASTE ANY YOUTUBE LINK HERE" title="Name of the piece" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+               Use data-src, not src, so the video only loads when the popup opens.
+
+             THUMBNAIL (the bits-thumb image on the card, shown at 16:9):
+             - YouTube's own:  https://i.ytimg.com/vi/VIDEO_ID/mqdefault.jpg
+               VIDEO_ID is the 11 characters after "watch?v=" in the link.
+             - Your own image: Images/Bits/your_thumb.jpg, 640 x 360 pixels. -->
         <section class="bits" aria-labelledby="bits-heading">
             <h2 class="bits-heading" id="bits-heading">Bits &amp; Pieces</h2>
             <p class="bits-intro">Smaller experiments, tests and side projects.</p>
             <ul class="bits-grid">
                 <!-- ===== Piece: copy from here ===== -->
                 <li class="bits-item">
-                    <img class="bits-thumb" src="Images/AI_Weapon_11.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Lorem ipsum</button></h3>
-                    <p class="bits-desc">Dolor sit amet, consectetur adipisicing.</p>
-                    <ul class="bits-tags"><li>Shader</li></ul>
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/CvWf2p4XJ4U/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Stop Sign</button></h3>
+                    <p class="bits-desc">Unreal shader</p>
+                    <ul class="bits-tags"><li>Shader</li><li>HLSL</li></ul>
 
                     <dialog class="bits-dialog">
                         <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/AI_Weapon_11.png" alt="Placeholder: Lorem ipsum" loading="lazy" decoding="async">
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/CvWf2p4XJ4U" title="Stop Sign" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <div class="bits-dialog-body">
-                            <h3>Lorem ipsum</h3>
-                            <ul class="bits-tags"><li>Shader</li></ul>
+                            <h3>Stop Sign</h3>
+                            <ul class="bits-tags"><li>Shader</li><li>HLSL</li></ul>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
+                                In Unreal Engine I made a stop sign shader with parameters driven from a Blueprint. The shapes are created in a custom HLSL node, and the color gradient comes from TexCoord. Then I wrote a basic billboard shader to make it face the camera.
                             </p>
                         </div>
                     </dialog>
@@ -129,41 +139,19 @@
                 <!-- ===== to here ===== -->
                 <!-- ===== Piece: copy from here ===== -->
                 <li class="bits-item">
-                    <img class="bits-thumb" src="Images/Warcraft_Icon_02.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Dolor sit amet</button></h3>
-                    <p class="bits-desc">Commodi deleniti incidunt minus.</p>
-                    <ul class="bits-tags"><li>VFX</li><li>Niagara</li></ul>
-
-                    <dialog class="bits-dialog">
-                        <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/Warcraft_Icon_02.png" alt="Placeholder: Dolor sit amet" loading="lazy" decoding="async">
-                        <div class="bits-dialog-body">
-                            <h3>Dolor sit amet</h3>
-                            <ul class="bits-tags"><li>VFX</li><li>Niagara</li></ul>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
-                            </p>
-                        </div>
-                    </dialog>
-                </li>
-                <!-- ===== to here ===== -->
-                <!-- ===== Piece: copy from here ===== -->
-                <li class="bits-item">
-                    <img class="bits-thumb" src="Images/lol_House_Splash_06.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Consectetur elit</button></h3>
-                    <p class="bits-desc">Obcaecati consequatur totam molestias.</p>
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/N6Zn_NlVUF8/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Mesh Lineup Tool</button></h3>
+                    <p class="bits-desc">Blender tool</p>
                     <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
 
                     <dialog class="bits-dialog">
                         <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/lol_House_Splash_06.png" alt="Placeholder: Consectetur elit" loading="lazy" decoding="async">
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/N6Zn_NlVUF8" title="Mesh Lineup Tool" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <div class="bits-dialog-body">
-                            <h3>Consectetur elit</h3>
+                            <h3>Mesh Lineup Tool</h3>
                             <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
+                                A Blender tool that lines up the meshes in the scene next to each other, with an even gap between them.
                             </p>
                         </div>
                     </dialog>
@@ -171,20 +159,19 @@
                 <!-- ===== to here ===== -->
                 <!-- ===== Piece: copy from here ===== -->
                 <li class="bits-item">
-                    <img class="bits-thumb" src="Images/AI_Weapon_11.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Adipisicing</button></h3>
-                    <p class="bits-desc">Eius maiores perspiciatis illo nulla.</p>
-                    <ul class="bits-tags"><li>Lighting</li></ul>
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/AZkiz4eeks4/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Mesh to Grid</button></h3>
+                    <p class="bits-desc">Blender tool</p>
+                    <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
 
                     <dialog class="bits-dialog">
                         <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/AI_Weapon_11.png" alt="Placeholder: Adipisicing" loading="lazy" decoding="async">
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/AZkiz4eeks4" title="Mesh to Grid" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <div class="bits-dialog-body">
-                            <h3>Adipisicing</h3>
-                            <ul class="bits-tags"><li>Lighting</li></ul>
+                            <h3>Mesh to Grid</h3>
+                            <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
+                                A Blender tool that sets the pivot to the bottom of the mesh and snaps it to the grid.
                             </p>
                         </div>
                     </dialog>
@@ -192,62 +179,19 @@
                 <!-- ===== to here ===== -->
                 <!-- ===== Piece: copy from here ===== -->
                 <li class="bits-item">
-                    <img class="bits-thumb" src="Images/Warcraft_Icon_02.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Praesentium</button></h3>
-                    <p class="bits-desc">Labore suscipit doloremque, iste repellat.</p>
-                    <ul class="bits-tags"><li>Blueprint</li></ul>
-
-                    <dialog class="bits-dialog">
-                        <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/Warcraft_Icon_02.png" alt="Placeholder: Praesentium" loading="lazy" decoding="async">
-                        <div class="bits-dialog-body">
-                            <h3>Praesentium</h3>
-                            <ul class="bits-tags"><li>Blueprint</li></ul>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
-                            </p>
-                        </div>
-                    </dialog>
-                </li>
-                <!-- ===== to here ===== -->
-                <!-- ===== Piece: copy from here ===== -->
-                <li class="bits-item">
-                    <img class="bits-thumb" src="Images/lol_House_Splash_06.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Soluta aperiam</button></h3>
-                    <p class="bits-desc">Nemo enim ipsam voluptatem quia voluptas.</p>
-                    <ul class="bits-tags"><li>Shader</li><li>VFX</li></ul>
-
-                    <dialog class="bits-dialog">
-                        <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/lol_House_Splash_06.png" alt="Placeholder: Soluta aperiam" loading="lazy" decoding="async">
-                        <div class="bits-dialog-body">
-                            <h3>Soluta aperiam</h3>
-                            <ul class="bits-tags"><li>Shader</li><li>VFX</li></ul>
-                            <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
-                            </p>
-                        </div>
-                    </dialog>
-                </li>
-                <!-- ===== to here ===== -->
-                <!-- ===== Piece: copy from here ===== -->
-                <li class="bits-item">
-                    <img class="bits-thumb" src="Images/AI_Weapon_11.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Placeat nemo</button></h3>
-                    <p class="bits-desc">Sed quia consequuntur magni dolores.</p>
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/hISCVUtHiqk/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Copy Camera Transformations</button></h3>
+                    <p class="bits-desc">Unreal Engine to Maya</p>
                     <ul class="bits-tags"><li>Tool</li></ul>
 
                     <dialog class="bits-dialog">
                         <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/AI_Weapon_11.png" alt="Placeholder: Placeat nemo" loading="lazy" decoding="async">
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/hISCVUtHiqk" title="Copy Camera Transformations" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <div class="bits-dialog-body">
-                            <h3>Placeat nemo</h3>
+                            <h3>Copy Camera Transformations</h3>
                             <ul class="bits-tags"><li>Tool</li></ul>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
+                                I wrote a couple of scripts that copy the camera transform from the engine and set up a camera in Maya with the same position and rotation, so artists can see their work from the same perspective as in the game.
                             </p>
                         </div>
                     </dialog>
@@ -255,20 +199,60 @@
                 <!-- ===== to here ===== -->
                 <!-- ===== Piece: copy from here ===== -->
                 <li class="bits-item">
-                    <img class="bits-thumb" src="Images/Warcraft_Icon_02.png" alt="" loading="lazy" decoding="async">
-                    <h3 class="bits-title"><button type="button" class="bits-open">Voluptas sit</button></h3>
-                    <p class="bits-desc">Neque porro quisquam est, qui dolorem.</p>
-                    <ul class="bits-tags"><li>Houdini</li></ul>
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/sroYdmP6t8o/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Texture Atlas</button></h3>
+                    <p class="bits-desc">Texture tool</p>
+                    <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
 
                     <dialog class="bits-dialog">
                         <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
-                        <img class="bits-media" src="Images/Warcraft_Icon_02.png" alt="Placeholder: Voluptas sit" loading="lazy" decoding="async">
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/sroYdmP6t8o" title="Texture Atlas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <div class="bits-dialog-body">
-                            <h3>Voluptas sit</h3>
-                            <ul class="bits-tags"><li>Houdini</li></ul>
+                            <h3>Texture Atlas</h3>
+                            <ul class="bits-tags"><li>Tool</li><li>Python</li></ul>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                                minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla.
+                                I made a Python tool that creates a texture atlas from all the images in a folder.
+                            </p>
+                        </div>
+                    </dialog>
+                </li>
+                <!-- ===== to here ===== -->
+                <!-- ===== Piece: copy from here ===== -->
+                <li class="bits-item">
+                    <img class="bits-thumb" src="https://i.ytimg.com/vi/O5YokPWLTNE/mqdefault.jpg" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">Loot Box</button></h3>
+                    <p class="bits-desc">Loot box animation in Unity</p>
+                    <ul class="bits-tags"><li>Unity</li><li>C#</li></ul>
+
+                    <dialog class="bits-dialog">
+                        <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
+                        <iframe class="bits-media" data-src="https://www.youtube.com/embed/O5YokPWLTNE" title="Loot Box" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        <div class="bits-dialog-body">
+                            <h3>Loot Box</h3>
+                            <ul class="bits-tags"><li>Unity</li><li>C#</li></ul>
+                            <p>
+                                I made a couple of hand-painted models and animated them with a mix of physics and regular animation, using C# in Unity. I finished it off with some simple VFX.
+                            </p>
+                        </div>
+                    </dialog>
+                </li>
+                <!-- ===== to here ===== -->
+                
+                <!-- ===== Piece: copy from here ===== -->
+                <li class="bits-item">
+                    <img class="bits-thumb" src="Images/Helmets.gif" alt="" loading="lazy" decoding="async">
+                    <h3 class="bits-title"><button type="button" class="bits-open">LED Helmet</button></h3>
+                    <p class="bits-desc">Animated shaders</p>
+                    <ul class="bits-tags"><li>Shader</li></ul>
+
+                    <dialog class="bits-dialog">
+                        <form method="dialog"><button class="bits-close" aria-label="Close">&times;</button></form>
+                        <img class="bits-media" src="Images/Helmets.gif" alt="Two helmets on a table with animated LED screen visors" loading="lazy" decoding="async">
+                        <div class="bits-dialog-body">
+                            <h3>LED Helmet</h3>
+                            <ul class="bits-tags"><li>Shader</li></ul>
+                            <p>
+                                Unreal Engine shaders made to look like animated LED screens.
                             </p>
                         </div>
                     </dialog>
@@ -280,8 +264,7 @@
     </div>
          <footer>
             <hr color="gray">
-            <p2>author: Scheff <br>
-            &copy; copyright reserved<br></p2>
+            <p2>&copy; Martin Frykler. All rights reserved.<br></p2>
             <br>
             <br>
             

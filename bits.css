@@ -58,7 +58,7 @@
 .bits-thumb {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: 6px;
     background: rgba(168, 216, 234, 0.06);
@@ -200,6 +200,13 @@
     max-height: 60vh;
     object-fit: contain;
     background: #000;
+}
+
+/* YouTube embed in a popup: 16:9 instead of the browser's default 150px height */
+iframe.bits-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
 }
 
 .bits-dialog-body {

@@ -19,7 +19,7 @@
         <header>
             <div class="header-left">
                 <a href="index.html">
-                    <img src="Images/Logo.png" style="width: 150px;" alt="Site Logo">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
                 </a>
 
                 <div class="divider hide-mobile"></div>
@@ -36,7 +36,7 @@
                             <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
                         </a>
                     </li>
-                    <li><a href="demo_reel.html">Demo Reel</a></li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
                     <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Game Projects</a></li>
                     <li><a href="contact.html">Contact</a></li>
@@ -49,7 +49,8 @@
             <!-- 1. Title -->
             <h1 class="pf-title">Graffiti</h1>
             <p class="pf-lede">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt minus obcaecati.
+                I started this project because I wanted to learn about render targets, which I knew nothing about.
+                I also wanted to combine materials, Blueprints, Niagara and UI while making something game related.
             </p>
 
             <!-- 2. Video: first thing people see, scales with the page -->
@@ -61,19 +62,19 @@
             <dl class="pf-meta">
                 <div>
                     <dt>Role</dt>
-                    <dd>Lorem ipsum</dd>
+                    <dd>Technical Artist</dd>
                 </div>
                 <div>
                     <dt>Tools</dt>
-                    <dd>Dolor sit, amet</dd>
+                    <dd>Unreal Engine</dd>
                 </div>
                 <div>
                     <dt>Team size</dt>
-                    <dd>Consectetur</dd>
+                    <dd>1</dd>
                 </div>
                 <div>
                     <dt>Duration</dt>
-                    <dd>Adipisicing elit</dd>
+                    <dd>2 weeks</dd>
                 </div>
             </dl>
 
@@ -82,83 +83,91 @@
                 <h2>Overview</h2>
                 <div>
                     <p>
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Commodi deleniti incidunt
-                        minus obcaecati consequatur totam molestias, eius maiores perspiciatis illo nulla
-                        praesentium, labore suscipit doloremque, iste repellat soluta aperiam placeat.
+                        The project shows a train with a simple animation made in Blueprints.
+                        A color wheel UI sets the color in a parameter that is used by the brush Blueprint, the spray can and the particle material.
+                        You pick a color by holding Alt and the left mouse button, and the grayscale slider controls the brightness of the color.
+                        The scroll wheel changes the size of the brush.
                     </p>
                     <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque
-                        laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi
-                        architecto beatae vitae dicta sunt explicabo.
+                        The 3D assets are from FAB and the sound effects are from Freesound.
                     </p>
                 </div>
             </section>
 
-            <!-- 5. Wide showcase image -->
+            <!-- 5. How it works -->
             <section class="pf-section">
-                <figure class="pf-figure">
-                    <img src="Images/lol_House_Splash_06.png" alt="Placeholder: wide shot of the scene" loading="lazy" decoding="async">
-                    <figcaption>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</figcaption>
+                <h2>Painting on a plane</h2>
+                <p>
+                    I used a separate plane as the mesh for the render target, since using the train's UVs would cause obvious seams when painting on the render target.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/plane.png" alt="The train in the editor with a flat plane along its side, used as the painting surface" loading="lazy" decoding="async">
                 </figure>
             </section>
 
-            <!-- 6. Image + text (image left) -->
-            <section class="pf-section pf-split">
-                <figure class="pf-figure">
-                    <img src="Images/lol_House_Splash_06.png" alt="Placeholder: work in progress" loading="lazy" decoding="async">
-                </figure>
-                <div>
-                    <h2>The challenge</h2>
-                    <p>
-                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia
-                        consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-                    </p>
-                    <p>
-                        Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur,
-                        adipisci velit, sed quia non numquam eius modi tempora incidunt.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 7. Image + text (image right on desktop) -->
-            <section class="pf-section pf-split pf-split--reverse">
-                <figure class="pf-figure">
-                    <img src="Images/lol_House_Splash_06.png" alt="Placeholder: detail shot" loading="lazy" decoding="async">
-                </figure>
-                <div>
-                    <h2>My approach</h2>
-                    <p>
-                        Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit
-                        laboriosam, nisi ut aliquid ex ea commodi consequatur.
-                    </p>
-                    <p>
-                        Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil
-                        molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 8. Gallery: first image is the big feature -->
             <section class="pf-section">
-                <h2>Gallery</h2>
-                <div class="pf-gallery-grid">
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 1" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 2" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 3" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 4" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 5" loading="lazy" decoding="async"></figure>
-                    <figure class="pf-figure"><img src="Images/lol_House_Splash_06.png" alt="Placeholder: gallery image 6" loading="lazy" decoding="async"></figure>
-                </div>
+                <h2>The main Blueprint</h2>
+                <p>
+                    An overview of the main Blueprint that draws onto the render targets.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/Overview.png" alt="Overview of the Blueprint that draws onto the render targets" loading="lazy" decoding="async">
+                </figure>
             </section>
 
-            <!-- 9. Wrap-up -->
+            <section class="pf-section">
+                <h2>Challenges</h2>
+                <p>
+                    The main Blueprint draws onto two render targets: one that gets the color and one that gets the alpha. The node I wanted to use for the different brush shapes doesn't take color values, so I worked around it with two draw nodes, one for each render target. One draws the alpha with the brush material, and the other draws the color with a polygon.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/Problem.png" alt="Blueprint with two draw nodes, one for the alpha render target and one for the color render target" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section">
+                <h2>Blurring the hard edges</h2>
+                <p>
+                    The polygon brush creates ugly hard lines when drawing over areas where the alpha is already 1.
+                    I added an HLSL script that blurs the lines to better match the alpha brush.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/BadBrush.png" alt="Red spray paint on the train, with hard edges before the fix and soft edges after" loading="lazy" decoding="async">
+                    <figcaption>The paint before and after the blur.</figcaption>
+                </figure>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/CustomShader.png" alt="Material with a custom HLSL node that blurs the texture" loading="lazy" decoding="async">
+                    <figcaption>The custom HLSL node that does the blur.</figcaption>
+                </figure>
+            </section>
+
+            <section class="pf-section">
+                <h2>Alpha brush material</h2>
+                <p>
+                    This is where the alpha gets its shape and noise.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/ShaderBrush.png" alt="Material graph for the spray noise and the brush shape" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section">
+                <h2>Color picker</h2>
+                <p>
+                    The shader for the color picker UI.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/Graffiti_Project/ColorPicker.png" alt="A color wheel next to the material graph that draws it" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <!-- 11. Wrap-up -->
             <section class="pf-section pf-overview">
-                <h2>What I learned</h2>
+                <h2>If I had more time</h2>
                 <div>
                     <p>
-                        At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium
-                        voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint
-                        occaecati cupiditate non provident.
+                        I would like to delve deeper into more patterns for the spray brush, changing the flow depending on distance, adding paint drips if you spray too long in the same spot, and finding another way of drawing the color to the render target.
+                        I would also like to see if I could spray directly on the train, so I could use the train's shape and normals.
                     </p>
                 </div>
             </section>

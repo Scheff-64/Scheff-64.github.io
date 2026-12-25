@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spite | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+</head>
+
+<body class="pf-page">
+    <div class="wrap">
+        <header>
+            <div class="header-left">
+                <a href="index.html">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
+                </a>
+
+                <div class="divider hide-mobile"></div>
+                <a href="index.html" class="home hide-mobile">Home</a>
+            </div>
+
+            <nav>
+                <a href="#" class="menu-open hide-desktop">
+                    <img src="Images/Bars_Solid.svg" style="width: 25px;" alt="Open menu">
+                </a>
+                <ul>
+                    <li class="hide-desktop">
+                        <a href="#" class="menu-close">
+                            <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
+                        </a>
+                    </li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Game Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="pf-main">
+
+            <!-- To finish this page: search for TODO, write the text, and remove class="pf-todo" -->
+
+            <!-- 1. Title -->
+            <h1 class="pf-title">Spite</h1>
+            <p class="pf-lede">As a demigod, lay to rest an ancient civilization whose people have been twisted past the point of no return. Stop the spread of fungal corruption with your magic staff.</p>
+
+            <!-- 2. Trailer: first thing people see, scales with the page -->
+            <div class="pf-video">
+                <iframe src="https://www.youtube.com/embed/8pyLKB7hhd0" title="Spite trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <!-- 3. Quick facts a recruiter scans first.-->
+                 
+
+            <dl class="pf-meta">
+                <div>
+                    <dt>Role</dt>
+                    <dd>Technical Artist</dd>
+                </div>
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine / Custom Engine</dd>
+                </div>
+                <div>
+                    <dt>School</dt>
+                    <dd>The Game Assembly</dd>
+                </div>
+                <div>
+                    <dt>Team size</dt>
+                    <dd>18</dd>
+                </div>
+                <div>
+                    <dt>Duration</dt>
+                    <dd>10 weeks, half-time</dd>
+                </div> 
+            </dl>
+            
+
+            <!-- 4. Overview -->
+            <section class="pf-section pf-overview">
+                <h2>Overview</h2>
+                <div>
+                    <p>
+                        The game is a Diablo clone and my first game project at The Game Assembly.
+                        For the workflow, we used Unreal Engine as a level editor and exported the levels, textures and other assets to our own engine.
+                    </p>
+                    <p>
+                        My responsibilities were to create VFX, write HLSL shaders for the HUD, set up PSOs and post-process effects like the vignette,
+                        create Blueprint and Blender (bpy) tools, find workflows to support the artists, and write documentation for the tools.
+                    </p>
+                    <p>
+                        During this project I took the time to interview one person from every discipline about their workflows and pipelines,
+                        to get familiar with how the group worked and how I could help improve their workflow.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5. What you worked on -->
+            <section class="pf-section">
+                <h2>Root Tool</h2>
+                <p>
+                    To keep the environment artists' work modular, I developed a spline tool in Unreal Engine for the giant roots.
+                    The artists can then convert a root to a mesh, merge it with other meshes and export it to our engine.
+                    The tool takes a cylinder mesh and repeats it to avoid as much stretching as possible, and shrinks the mesh the closer it gets to the tip.
+                </p>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/Spite/Rootspline.png" alt="Blueprint that builds a root along a curve and changes its thickness" loading="lazy" decoding="async">
+                </figure>
+            </section>
+
+            <section class="pf-section">
+                <h2>Fog</h2>
+                <p>
+                    The fog was made by placing meshes over the level's floor and sampling the transparent fog texture twice.
+                    The two samples pan across each other, which keeps the fog from looking stiff as it moves.
+                </p>
+                <figure class="pf-figure pf-figure--fit pf-figure--pair">
+                    <img src="Images/GameProjects/Spite/FogPlane.gif" alt="Fog moving around a character in a simple test scene" loading="lazy" decoding="async">
+                    <img src="Images/GameProjects/Spite/showFog.gif" alt="The same kind of fog in the finished game" loading="lazy" decoding="async">
+                </figure>
+                <figure class="pf-code">
+                    <figcaption>HLSL</figcaption>
+                    <pre tabindex="0"><code>float2 panUVOne = float2(uv.x + (uvOffsetOneX * (time * 0.05)), uv.y + (uvOffsetOneY * (time * 0.05)));
+float2 panUVTwo = float2(uv.x + (uvOffsetTwoX * (time * 0.05)), uv.y + (uvOffsetTwoY * (time * 0.05)));
+float3 fogTexOne = AlbedoTexture.Sample(DefaultSampler, panUVOne).rgb;
+float3 fogTexTwo = AlbedoTexture.Sample(DefaultSampler, panUVTwo).rgb;</code></pre>
+                </figure>
+            </section>
+
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/Spite/Bossatk.gif" alt="The boss attacks with its hands while the hero runs, leaving blue flames behind" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Boss attack</h2>
+                    <p>
+                        For the boss, I got to do the warning symbol, the impact dust, the blood and the VFX for his other attacks.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section pf-split">
+                <figure class="pf-figure pf-figure--natural pf-figure--tall">
+                    <img src="Images/GameProjects/Spite/PinkVFX.gif" alt="Pink and blue magic flames rising from a grid in the particle editor" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Inside our particle editor</h2>
+                    <p>
+                        All the particle effects were made in our own particle editor, built by one of the programmers.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section">
+                <h2>Health and ability display</h2>
+                <p>
+                    One of my main tasks was the animated HUD elements, like the swirling HP and mana orbs, the enemy HP bars and the cooldown effect for the abilities.
+                    I did this by writing the shaders and connecting them in our own UI editor.
+                </p>
+                <figure class="pf-code">
+                    <figcaption>HLSL</figcaption>
+                    <pre tabindex="0"><code>// Cooldown mask
+// This value controls the progression of the mask, range 0.0 to 1.0
+float progress = 1.f - UIOB_CustomValues.x;
+float2 pos = uv - float2(0.5, 0.5);
+float angle = fmod(radians(450) + atan2(pos.y, pos.x), radians(360));
+float value = angle / radians(360);
+float mask = step(value, progress);</code></pre>
+                </figure>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/Spite/HP.gif" alt="Green and blue liquid orbs with ability icons between them" loading="lazy" decoding="async">
+                    <img src="Images/GameProjects/Spite/BossHP.png" alt="The orange health bar of the boss in a green frame" loading="lazy" decoding="async">
+                </figure>
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/Spite/F8UIEditor.png" alt="The UI editor with a purple ring element selected beside the main menu buttons" loading="lazy" decoding="async">
+                    <figcaption>A sneak peek at our own UI editor, where the shaders are connected to the HUD elements.</figcaption>
+                </figure>
+            </section>
+
+            <!-- 6. Gallery -->
+            <section class="pf-section">
+                <h2>Gallery</h2>
+                <div class="pf-gallery-grid pf-gallery-grid--pairs">
+                    <figure class="pf-figure"><img src="Images/GameProjects/Spite/screenshots_1.png" alt="The hero in a dark jungle beside a large stone statue" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/Spite/screenshots_2.png" alt="The hero hits an enemy with a wide blue strike" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/Spite/screenshots_3.png" alt="The hero unlocks the Cyclone Strike ability" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/Spite/screenshots_4.png" alt="A group of enemies surrounds the hero" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/Spite/screenshots_5.png" alt="The boss fight, with the boss health bar at the top" loading="lazy" decoding="async"></figure>
+                </div>
+            </section>
+
+            <!-- 7. Wrap-up -->
+            <section class="pf-section pf-overview">
+                <h2>What I learned</h2>
+                <div>
+                    <p>
+                        This project had a lot of firsts. I learned to use a new engine, which we named TRK Engine (the letters stand for &ldquo;three lines of code&rdquo; in Swedish).
+                        I got to learn HLSL and tool development with Python and Blueprint. I also got into the more social aspects of my role as a Technical Artist, being the bridge between programmers and artists.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fixed Previous / Next. Update href + project name on each page. -->
+    <nav class="pf-pager" aria-label="Project navigation">
+        <a href="game_blackwood.html" class="pf-pager__prev" rel="prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span class="pf-pager__label">Previous</span>
+            <span class="pf-pager__title">The Blackwood Project</span>
+        </a>
+        <a href="game_stella.html" class="pf-pager__next" rel="next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span class="pf-pager__label">Next</span>
+            <span class="pf-pager__title">Stella &amp; Orbit</span>
+        </a>
+    </nav>
+
+    <script>
+        const menu = document.querySelector('nav ul');
+        const menuBtn = document.querySelector('.menu-open');
+        const closeBtn = document.querySelector('.menu-close');
+
+        menuBtn.addEventListener('click', () => {
+            menu.classList.add('open')
+        })
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.remove('open')
+        })
+
+        // Left / right arrow keys jump between projects
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const el = document.activeElement;
+            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+
+            if (e.key === 'ArrowLeft') document.querySelector('.pf-pager__prev')?.click();
+            if (e.key === 'ArrowRight') document.querySelector('.pf-pager__next')?.click();
+        });
+    </script>
+</body>
+
+</html>

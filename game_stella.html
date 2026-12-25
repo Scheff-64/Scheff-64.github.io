@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stella &amp; Orbit | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio.css" />
+</head>
+
+<body class="pf-page">
+    <div class="wrap">
+        <header>
+            <div class="header-left">
+                <a href="index.html">
+                    <img src="Images/Logo_v2.png" style="width: 200px;" alt="Martin Frykler, Technical Artist">
+                </a>
+
+                <div class="divider hide-mobile"></div>
+                <a href="index.html" class="home hide-mobile">Home</a>
+            </div>
+
+            <nav>
+                <a href="#" class="menu-open hide-desktop">
+                    <img src="Images/Bars_Solid.svg" style="width: 25px;" alt="Open menu">
+                </a>
+                <ul>
+                    <li class="hide-desktop">
+                        <a href="#" class="menu-close">
+                            <img src="Images/Circle_Xmark_Regular.svg" style="width: 25px;" alt="Close menu">
+                        </a>
+                    </li>
+                    <!-- DEMO-REEL-HIDDEN <li><a href="demo_reel.html">Demo Reel</a></li> -->
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Game Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="pf-main">
+
+            <!-- To finish this page: search for TODO, write the text, and remove class="pf-todo" -->
+
+            <!-- 1. Title -->
+            <h1 class="pf-title">Stella &amp; Orbit</h1>
+            <p class="pf-lede">As an alien with a knack for technology, escape the abusive orphanage using your self-built companion. Travel through the space harbor and realize your dream of becoming a pirate.</p>
+
+            <!-- 2. Trailer: first thing people see, scales with the page -->
+            <div class="pf-video">
+                <iframe src="https://www.youtube.com/embed/VSkyRTshwsc" title="Stella &amp; Orbit trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            
+            <dl class="pf-meta">
+                <div>
+                    <dt>Role</dt>
+                    <dd>Technical Artist</dd>
+                </div>
+                <div>
+                    <dt>Engine</dt>
+                    <dd>Unreal Engine / Custom Engine</dd>
+                </div>
+                <div>
+                    <dt>School</dt>
+                    <dd>The Game Assembly</dd>
+                </div>
+                
+                <div>
+                    <dt>Team size</dt>
+                    <dd>18</dd>
+                </div>
+                <div>
+                    <dt>Duration</dt>
+                    <dd>10 weeks, half-time</dd>
+                </div> 
+            </dl>
+
+            <!-- 4. Overview -->
+            <section class="pf-section pf-overview">
+                <h2>Overview</h2>
+                <div>
+                    <p>
+                        Stella &amp; Orbit is a platformer with ability upgrades. The player jumps through the space harbor, avoids the police robots and environmental hazards, and activates buttons to progress.
+                        The goal is to reach the pirate ship and escape the harbor.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 5. What you worked on -->
+            <section class="pf-section pf-split">
+                <figure class="pf-figure pf-figure--natural pf-figure--tall">
+                    <img src="Images/GameProjects/StellaAndOrbit/PickupVFX.gif" alt="Stella runs along a wooden plank and collects floating nuts" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Particles</h2>
+                    <p>
+                        I spent a lot of time in our own particle editor on this project, creating everything from smoke and fire to visual player communication.
+                        That means using VFX to tell players that they can interact with an object, or that something happened when they interacted with it.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/StellaAndOrbit/Sk%C3%A4rmbild%202025-04-02%20175529.png" alt="Stella beside four test spheres that show how light hits different materials" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Light and materials</h2>
+                    <p>
+                        Part of my responsibilities was working on the lighting, skyboxes and cube maps, using Lys.
+                        Our programmers had also built a debugging tool inside the game engine, so we could debug materials and textures.
+                    </p>
+                </div>
+            </section>
+
+            <section class="pf-section">
+                <h2>Mesh particles</h2>
+                <p>For this project we could use mesh particles, which I used for the bounce VFX.</p>
+                <div class="pf-shots">
+                    <figure class="pf-figure">
+                        <img src="Images/GameProjects/StellaAndOrbit/Bounce.gif" alt="Stella bounces off a round bounce pad on the side of a building" loading="lazy" decoding="async">
+                        <figcaption>The bounce VFX.</figcaption>
+                    </figure>
+                    <figure class="pf-figure">
+                        <img src="Images/GameProjects/StellaAndOrbit/RocketBoots.gif" alt="Stella uses her rocket boots in mid-air, with Orbit flying nearby" loading="lazy" decoding="async">
+                        <figcaption>Rocket boots.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="pf-section pf-split">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/StellaAndOrbit/Sot.gif" alt="Stella activates a chimney, which blows black smoke over her and leaves her covered in soot" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Scripted events</h2>
+                    <p>We now also had node scripting, so we could make scripted events.</p>
+                </div>
+            </section>
+
+            <section class="pf-section pf-split pf-split--reverse">
+                <figure class="pf-figure pf-figure--fit">
+                    <img src="Images/GameProjects/StellaAndOrbit/Clouds.png" alt="Pink clouds drifting below the space harbor, seen past Stella and Orbit" loading="lazy" decoding="async">
+                </figure>
+                <div>
+                    <h2>Moving clouds</h2>
+                    <p>One of the more subtle effects I made is the moving clouds. I combined multiple planes into one mesh and wrote an HLSL shader that slowly rotates them.</p>
+                </div>
+            </section>
+
+            <!-- 6. Gallery -->
+            <section class="pf-section">
+                <h2>Gallery</h2>
+                <div class="pf-gallery-grid pf-gallery-grid--pairs">
+                    <figure class="pf-figure"><img src="Images/GameProjects/StellaAndOrbit/P7G3_Screenshot_01.png" alt="Stella and the robot Orbit look out over a harbor of flying ships" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/StellaAndOrbit/P7G3_Screenshot_02.png" alt="Stella and Orbit in a yard of rusty shipping containers" loading="lazy" decoding="async"></figure>
+                    <figure class="pf-figure"><img src="Images/GameProjects/StellaAndOrbit/P7G3_Screenshot_03.png" alt="Stella and Orbit on a wooden pier high above the clouds" loading="lazy" decoding="async"></figure>
+                </div>
+            </section>
+
+            <!-- 7. Wrap-up -->
+            <section class="pf-section pf-overview">
+                <h2>What I learned</h2>
+                <div>
+                    <p>
+                        A lot of what I learned on this project is difficult to show in a portfolio. I got much deeper into debugging and solving graphical issues than before.
+                        I also learned much more about lighting, and the challenges that come with different hardware.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fixed Previous / Next. Update href + project name on each page. -->
+    <nav class="pf-pager" aria-label="Project navigation">
+        <a href="game_spite.html" class="pf-pager__prev" rel="prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+            <span class="pf-pager__label">Previous</span>
+            <span class="pf-pager__title">Spite</span>
+        </a>
+        <a href="game_blackwood.html" class="pf-pager__next" rel="next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span class="pf-pager__label">Next</span>
+            <span class="pf-pager__title">The Blackwood Project</span>
+        </a>
+    </nav>
+
+    <script>
+        const menu = document.querySelector('nav ul');
+        const menuBtn = document.querySelector('.menu-open');
+        const closeBtn = document.querySelector('.menu-close');
+
+        menuBtn.addEventListener('click', () => {
+            menu.classList.add('open')
+        })
+
+        closeBtn.addEventListener('click', () => {
+            menu.classList.remove('open')
+        })
+
+        // Left / right arrow keys jump between projects
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const el = document.activeElement;
+            if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+
+            if (e.key === 'ArrowLeft') document.querySelector('.pf-pager__prev')?.click();
+            if (e.key === 'ArrowRight') document.querySelector('.pf-pager__next')?.click();
+        });
+    </script>
+</body>
+
+</html>
